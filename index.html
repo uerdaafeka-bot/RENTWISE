@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFF7FA">
+    <meta name="description" content="Find your next apartment in Kosovo with RentWise. Explore, compare, and save homes in Prishtina, Prizren, Peja, Ferizaj, Gjakova, and Mitrovica.">
+    <title>RentWise | Find your next home</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <script src="../javascript/data.js" defer></script>
+    <script src="../javascript/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar page-width" aria-label="Main navigation">
+            <a class="logo" href="#home" aria-label="RentWise home">rent<span>wise</span><i>.</i></a>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-menu" id="nav-menu">
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#explore">Explore</a>
+                    <a href="#compare">Compare</a>
+                    <a href="#about">About</a>
+                    <a href="#how-it-works">How it works</a>
+                </div>
+                <a class="nav-favorites" href="#favorites">Saved <span id="favorite-count">0</span></a>
+                <a class="nav-cta" href="#list-property">List your property <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero page-width" id="home" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> A MORE CONSIDERED WAY TO RENT</p>
+                <h1 id="hero-title">A home that feels <em>like yours.</em></h1>
+                <p class="hero-description">Find your place in Kosovo with thoughtful listings, helpful details, and a search that makes your next move feel easier.</p>
+                <form class="hero-search" id="hero-search">
+                    <label class="sr-only" for="hero-location">Search by city or neighborhood</label>
+                    <span class="search-icon" aria-hidden="true"></span>
+                    <input id="hero-location" type="search" placeholder="Where would you like to live?" autocomplete="off">
+                    <button class="button button-dark" type="submit">Explore homes <span aria-hidden="true">→</span></button>
+                </form>
+                <div class="hero-trust"><span aria-hidden="true">✦</span> Thoughtfully selected homes across Kosovo</div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85" alt="Sunlit apartment living room with warm, modern furnishings">
+                <div class="hero-image-note"><span class="note-mark">R.</span><span><small>YOUR NEXT CHAPTER</small><strong>Find a place to settle in.</strong></span></div>
+                <span class="hero-image-index">01 <i></i> HOME, FOUND</span>
+            </div>
+            <a class="hero-scroll" href="#explore"><span>SCROLL TO EXPLORE</span><i aria-hidden="true">↓</i></a>
+        </section>
+
+        <section class="explore-section section-space" id="explore" aria-labelledby="explore-title">
+            <div class="page-width">
+                <div class="section-heading">
+                    <div><p class="eyebrow">A GOOD PLACE TO START</p><h2 id="explore-title">Find your <em>kind of home.</em></h2></div>
+                    <p class="heading-copy">A considered collection of rentals in the places you want to be.</p>
+                </div>
+
+                <form class="filter-panel" id="filter-form">
+                    <label class="filter-search">
+                        <span class="search-icon" aria-hidden="true"></span>
+                        <span class="sr-only">Search city or neighborhood</span>
+                        <input id="location-filter" type="search" placeholder="City or neighborhood" autocomplete="off">
+                    </label>
+                    <label class="filter-control"><span>MAX. MONTHLY RENT</span>
+                        <select id="price-filter" aria-label="Maximum monthly rent">
+                            <option value="">Any price</option><option value="400">Up to €400</option><option value="500">Up to €500</option><option value="600">Up to €600</option><option value="700">Up to €700</option><option value="800">Up to €800</option><option value="1000">Up to €1,000</option><option value="1500">Up to €1,500</option>
+                        </select>
+                    </label>
+                    <label class="filter-control"><span>ROOMS</span>
+                        <select id="rooms-filter" aria-label="Number of rooms">
+                            <option value="">Any rooms</option><option value="1">1 room</option><option value="2">2 rooms</option><option value="3">3 rooms</option><option value="4">4+ rooms</option>
+                        </select>
+                    </label>
+                    <label class="filter-control"><span>HOME STYLE</span>
+                        <select id="category-filter" aria-label="Apartment category">
+                            <option value="">All homes</option><option value="Apartment">Apartment</option><option value="Studio">Studio</option><option value="Family home">Family home</option><option value="Penthouse">Penthouse</option>
+                        </select>
+                    </label>
+                    <button class="filter-reset" id="reset-filters" type="button">Reset <span aria-hidden="true">↺</span></button>
+                </form>
+
+                <div class="listing-heading">
+                    <p id="results-count" aria-live="polite"></p>
+                    <span class="demo-note"><i></i> DEMONSTRATION LISTINGS</span>
+                </div>
+                <div class="apartment-grid" id="apartment-grid" aria-live="polite"></div>
+                <div class="empty-state" id="empty-state" hidden>
+                    <span class="empty-symbol" aria-hidden="true">⌕</span>
+                    <h3>No homes found this time.</h3>
+                    <p>Try a different city or reset your filters to see all homes.</p>
+                    <button class="button button-dark" id="empty-reset" type="button">Show all homes</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="cities-section" aria-labelledby="cities-title">
+            <div class="page-width">
+                <div class="section-heading cities-heading">
+                    <div><p class="eyebrow">SOMEWHERE THAT FEELS RIGHT</p><h2 id="cities-title">Explore Kosovo, <em>your way.</em></h2></div>
+                    <p class="heading-copy">A new neighborhood, a familiar city, or somewhere in between.</p>
+                </div>
+                <div class="city-grid">
+                    <button class="city-card city-prishtina" type="button" data-city="Prishtina"><span>CAPITAL LIVING</span><strong>Prishtina</strong><i aria-hidden="true">↗</i></button>
+                    <button class="city-card city-prizren" type="button" data-city="Prizren"><span>HISTORY & HEART</span><strong>Prizren</strong><i aria-hidden="true">↗</i></button>
+                    <button class="city-card city-peja" type="button" data-city="Peja"><span>MOUNTAIN AIR</span><strong>Peja</strong><i aria-hidden="true">↗</i></button>
+                    <button class="city-card city-ferizaj" type="button" data-city="Ferizaj"><span>A CITY ON THE MOVE</span><strong>Ferizaj</strong><i aria-hidden="true">↗</i></button>
+                    <button class="city-card city-gjakova" type="button" data-city="Gjakova"><span>OLD TOWN CHARM</span><strong>Gjakova</strong><i aria-hidden="true">↗</i></button>
+                    <button class="city-card city-mitrovica" type="button" data-city="Mitrovica"><span>ROOM TO GROW</span><strong>Mitrovica</strong><i aria-hidden="true">↗</i></button>
+                </div>
+            </div>
+        </section>
+
+        <section class="featured-section section-space" aria-labelledby="featured-title">
+            <div class="page-width">
+                <div class="section-heading">
+                    <div><p class="eyebrow">A FEW WE LOVE</p><h2 id="featured-title">Featured <em>for you.</em></h2></div>
+                    <a class="text-link" href="#explore">See all homes <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="apartment-grid featured-grid" id="featured-grid"></div>
+            </div>
+        </section>
+
+        <section class="about-section" id="about">
+            <div class="about-image"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1100&q=85" alt="Warm contemporary home with comfortable furnishings"></div>
+            <div class="about-copy">
+                <p class="eyebrow">A LITTLE ABOUT US</p>
+                <h2>Home searching can feel a little more <em>human.</em></h2>
+                <p>RentWise is a thoughtful way to explore rental homes across Kosovo. We bring the details that matter together, so you can spend less time sorting through listings and more time picturing life in your next place.</p>
+                <p>Explore neighborhoods, find a home that fits your budget, and keep your favorites close while you decide what feels right.</p>
+                <a class="text-link" href="#explore">Get to know the listings <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+
+        <section class="how-section section-space" id="how-it-works">
+            <div class="page-width">
+                <div class="section-heading centered-heading">
+                    <div><p class="eyebrow">NO BIG MYSTERY</p><h2>A few steps closer to <em>home.</em></h2></div>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card"><span class="step-number">01</span><div class="step-icon" aria-hidden="true">⌕</div><h3>Find your fit</h3><p>Search a city and narrow down homes by budget, rooms, and the kind of place you have in mind.</p></article>
+                    <article class="step-card"><span class="step-number">02</span><div class="step-icon" aria-hidden="true">♡</div><h3>Keep what you love</h3><p>Save promising apartments to your favorites so your shortlist stays easy to come back to.</p></article>
+                    <article class="step-card"><span class="step-number">03</span><div class="step-icon" aria-hidden="true">↗</div><h3>Make your next move</h3><p>Open the details, compare the essentials, and explore the options that feel like you.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="favorites-section section-space" id="favorites">
+            <div class="page-width">
+                <div class="section-heading">
+                    <div><p class="eyebrow">YOUR LITTLE SHORTLIST</p><h2>Saved with <em>love.</em></h2></div>
+                    <p class="heading-copy">The places you want to take another look at.</p>
+                </div>
+                <div class="favorites-grid" id="favorites-grid"></div>
+            </div>
+        </section>
+
+        <section class="compare-section section-space" id="compare">
+            <div class="page-width">
+                <div class="section-heading">
+                    <div><p class="eyebrow">A SIDE-BY-SIDE LOOK</p><h2>Compare your <em>shortlist.</em></h2></div>
+                    <p class="heading-copy">Choose up to three homes to compare their rent, rooms, and size. <span id="compare-count">0</span> selected.</p>
+                </div>
+                <div id="compare-content"></div>
+            </div>
+        </section>
+
+        <section class="list-property-section" id="list-property">
+            <div class="page-width list-property-inner">
+                <div><p class="eyebrow">HAVE A HOME TO SHARE?</p><h2>Good homes deserve <em>good people.</em></h2><p>Let us know about your property and our team will be in touch to talk through the next steps.</p></div>
+                <a class="button button-light" href="#contact">List your property <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <section class="reviews-section section-space" aria-labelledby="reviews-title">
+            <div class="page-width">
+                <div class="section-heading">
+                    <div><p class="eyebrow">KIND WORDS, REAL FEELINGS</p><h2>A little more <em>at home.</em></h2></div>
+                    <h2 class="review-quote-mark" id="reviews-title" aria-label="Reviews">“</h2>
+                </div>
+                <div class="reviews-grid">
+                    <blockquote class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I could finally compare places without ten tabs open. My shortlist felt manageable, and I found a lovely apartment in Prishtina.”</p><footer><span class="review-avatar">A</span><span><strong>Arta K.</strong><small>Prishtina</small></span></footer></blockquote>
+                    <blockquote class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The location and price filters made it easy to focus on homes in Prizren that actually matched what I was looking for.”</p><footer><span class="review-avatar">L</span><span><strong>Leutrim B.</strong><small>Prizren</small></span></footer></blockquote>
+                    <blockquote class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Being able to save apartments and return to them later made the whole process feel much less rushed.”</p><footer><span class="review-avatar">E</span><span><strong>Elira M.</strong><small>Peja</small></span></footer></blockquote>
+                </div>
+                <p class="demo-disclaimer">Sample testimonials for this project demonstration.</p>
+            </div>
+        </section>
+
+        <section class="faq-section section-space">
+            <div class="page-width faq-layout">
+                <div><p class="eyebrow">THE SMALL PRINT, MADE SIMPLE</p><h2>A few things you <em>might wonder.</em></h2><p class="faq-intro">Need a hand? <a href="#contact">Get in touch</a> and we’ll be happy to help.</p></div>
+                <div class="faq-list">
+                    <details><summary>Are these listings real and currently available?<span></span></summary><p>No. The apartments are demonstration listings created for the RentWise project and do not represent real available offers.</p></details>
+                    <details><summary>How do I keep track of apartments I like?<span></span></summary><p>Use the heart button on any listing. Your favorites are saved in this browser so you can revisit your shortlist later.</p></details>
+                    <details><summary>Can I search in cities outside Prishtina?<span></span></summary><p>Yes. Use the location search or choose a city card to browse demonstration listings in Prizren, Peja, Ferizaj, Gjakova, and Mitrovica.</p></details>
+                    <details><summary>How can I list my own property?<span></span></summary><p>Use the contact form and choose “Property listing” as your topic. The form provides a demo confirmation and does not send data to a server.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="page-width contact-layout">
+                <div class="contact-copy"><p class="eyebrow">WE’RE HERE TO HELP</p><h2>Have something <em>on your mind?</em></h2><p>Questions about RentWise or want to tell us about your property? Send us a note.</p><div class="contact-detail"><span aria-hidden="true">✉</span><a href="mailto:hello@rentwise.example">hello@rentwise.example</a></div><p class="contact-note">Demo contact details for the RentWise project.</p></div>
+                <form class="contact-form" id="contact-form">
+                    <div class="form-row"><label>Your name<input name="name" type="text" autocomplete="name" required minlength="2" placeholder="Name"></label><label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label></div>
+                    <label>What can we help with?<select name="topic" required><option value="">Choose a topic</option><option>Finding a home</option><option>Property listing</option><option>General question</option></select></label>
+                    <label>Your message<textarea name="message" rows="4" required minlength="10" placeholder="A few details about what you need..."></textarea></label>
+                    <button class="button button-dark" type="submit">Send your message <span aria-hidden="true">→</span></button>
+                    <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="page-width footer-main">
+            <div class="footer-brand"><a class="logo" href="#home">rent<span>wise</span><i>.</i></a><p>A more thoughtful way to find the place you’ll call home.</p></div>
+            <div class="footer-column"><strong>Explore</strong><a href="#explore">All apartments</a><a href="#cities-title">Popular cities</a><a href="#favorites">Your favorites</a></div>
+            <div class="footer-column"><strong>RentWise</strong><a href="#about">About us</a><a href="#how-it-works">How it works</a><a href="#list-property">List your property</a></div>
+            <div class="footer-column"><strong>Say hello</strong><a href="mailto:hello@rentwise.example">Email us</a><div class="social-links"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">fb</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a></div></div>
+        </div>
+        <div class="page-width footer-bottom"><span>© 2026 RentWise. Made with care.</span><span>Demonstration project · Listings are not real offers.</span><a href="#top">Back to top ↑</a></div>
+    </footer>
+
+    <dialog class="details-dialog" id="details-dialog" aria-labelledby="dialog-title">
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close apartment details">×</button>
+        <div id="dialog-content"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
